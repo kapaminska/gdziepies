@@ -1,108 +1,112 @@
-# 10x Astro Starter
+# GdziePies
 
-A modern, opinionated starter template for building fast, accessible, and AI-friendly web applications.
+Responsywna aplikacja webowa do zgłaszania i poszukiwania zaginionych oraz znalezionych psów i kotów. GdziePies zbiera ogłoszenia w jednym miejscu — z filtrami, komentarzami i możliwością oznaczenia zwierzęcia jako odnalezione — zamiast rozpraszać je po grupach w mediach społecznościowych.
 
-## Tech Stack
+Szczegółowy opis produktu i wymagań MVP: [`.ai/PRD.md`](.ai/PRD.md).
 
-- [Astro](https://astro.build/) v5.5.5 - Modern web framework for building fast, content-focused websites
-- [React](https://react.dev/) v19.0.0 - UI library for building interactive components
-- [TypeScript](https://www.typescriptlang.org/) v5 - Type-safe JavaScript
-- [Tailwind CSS](https://tailwindcss.com/) v4.0.17 - Utility-first CSS framework
+## Funkcjonalności (MVP)
 
-### Testing
+- Rejestracja i logowanie (e-mail / hasło)
+- Dodawanie, edycja i usuwanie ogłoszeń (zaginiony / znaleziony)
+- Lista ogłoszeń, karuzela na stronie głównej, strona szczegółów
+- Wyszukiwanie i filtrowanie (gatunek, lokalizacja, wielkość, kolor, wiek, data)
+- Komentarze z opcją „Widziałem/am to zwierzę”
+- Udostępnianie linku do ogłoszenia, zgłaszanie nadużyć
+- Dane kontaktowe widoczne tylko dla zalogowanych użytkowników
 
-- [Vitest](https://vitest.dev/) - Fast unit test framework powered by Vite
-- [React Testing Library](https://testing-library.com/react) - Simple and complete testing utilities for React components
-- [Playwright](https://playwright.dev/) - End-to-end testing framework for reliable web applications
+## Stack technologiczny
 
-### Hosting
+- [Astro](https://astro.build/) 5 — strony i API
+- [React](https://react.dev/) 19 — interaktywne komponenty
+- [TypeScript](https://www.typescriptlang.org/) 5
+- [Tailwind CSS](https://tailwindcss.com/) 4
+- [Shadcn/ui](https://ui.shadcn.com/) (Radix UI)
+- [Supabase](https://supabase.com/) — baza danych i uwierzytelnianie
 
-- [Cloudflare Pages](https://pages.cloudflare.com/) - JAMstack hosting platform for fast, global deployments
+### Testy
 
-## Prerequisites
+- [Vitest](https://vitest.dev/) — testy jednostkowe
+- [React Testing Library](https://testing-library.com/react)
+- [Playwright](https://playwright.dev/) — testy E2E
 
-- Node.js v22.14.0 (as specified in `.nvmrc`)
-- npm (comes with Node.js)
+### Hosting (docelowo)
 
-## Getting Started
+- [Cloudflare Pages](https://pages.cloudflare.com/)
 
-1. Clone the repository:
+## Wymagania
 
-```bash
-git clone https://github.com/przeprogramowani/10x-astro-starter.git
-cd 10x-astro-starter
-```
+- Node.js v22.14.0 (patrz `.nvmrc`)
+- npm
+- Projekt Supabase (URL i klucz anon)
 
-2. Install dependencies:
+## Uruchomienie lokalne
+
+1. Sklonuj repozytorium i przejdź do katalogu projektu.
+
+2. Zainstaluj zależności:
 
 ```bash
 npm install
 ```
 
-3. Run the development server:
+3. Skopiuj zmienne środowiskowe i uzupełnij wartości:
+
+```bash
+cp .env.example .env
+```
+
+W pliku `.env` ustaw m.in. `SUPABASE_URL` i `SUPABASE_KEY` (oraz `PUBLIC_SUPABASE_*`, jeśli są używane w projekcie).
+
+4. Uruchom serwer deweloperski:
 
 ```bash
 npm run dev
 ```
 
-4. Build for production:
+5. Build produkcyjny:
 
 ```bash
 npm run build
 ```
 
-## Available Scripts
+## Przydatne skrypty
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Fix ESLint issues
-- `npm run test` - Run unit tests with Vitest
-- `npm run test:watch` - Run unit tests in watch mode
-- `npm run test:e2e` - Run end-to-end tests with Playwright
-- `npm run test:api` - Run API endpoint tests
+| Skrypt | Opis |
+|--------|------|
+| `npm run dev` | Serwer deweloperski |
+| `npm run build` | Build produkcyjny |
+| `npm run preview` | Podgląd builda |
+| `npm run lint` / `lint:fix` | ESLint |
+| `npm run test` | Vitest |
+| `npm run test:e2e` | Playwright |
+| `npm run check:supabase` | Weryfikacja konfiguracji Supabase |
 
-## Project Structure
+Pełna lista: `package.json`.
 
-```md
+## Struktura projektu
+
+```text
 .
 ├── src/
-│   ├── layouts/    # Astro layouts
-│   ├── pages/      # Astro pages
-│   │   └── api/    # API endpoints
-│   ├── components/ # UI components (Astro & React)
-│   └── assets/     # Static assets
-├── public/         # Public assets
+│   ├── layouts/       # Layouty Astro
+│   ├── pages/         # Strony i routing
+│   │   └── api/       # Endpointy API
+│   ├── middleware/    # Middleware Astro
+│   ├── db/            # Klient i typy Supabase
+│   ├── types.ts       # Wspólne typy
+│   ├── components/    # Komponenty Astro i React
+│   │   └── ui/        # Shadcn/ui
+│   ├── lib/           # Serwisy i helpery
+│   └── assets/        # Zasoby wewnętrzne
+├── public/            # Pliki publiczne
+├── scripts/           # Skrypty pomocnicze (seed, użytkownicy, API)
+└── .ai/               # Dokumentacja produktu i specyfikacje
 ```
 
-## AI Development Support
+## Rozwój z AI
 
-This project is configured with AI development tools to enhance the development experience, providing guidelines for:
+Reguły dla Cursor znajdują się w `.cursor/rules/`. Instrukcje dla GitHub Copilot: `.github/copilot-instructions.md`.
 
-- Project structure
-- Coding practices
-- Frontend development
-- Styling with Tailwind
-- Accessibility best practices
-- Astro and React guidelines
-
-### Cursor IDE
-
-The project includes AI rules in `.cursor/rules/` directory that help Cursor IDE understand the project structure and provide better code suggestions.
-
-### GitHub Copilot
-
-AI instructions for GitHub Copilot are available in `.github/copilot-instructions.md`
-
-### Windsurf
-
-The `.windsurfrules` file contains AI configuration for Windsurf.
-
-## Contributing
-
-Please follow the AI guidelines and coding practices defined in the AI configuration files when contributing to this project.
-
-## License
+## Licencja
 
 MIT
