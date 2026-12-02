@@ -73,6 +73,10 @@
 }
 
 @theme inline {
+  /* Figma Make home spacing scale */
+  --spacing-13: 3.25rem;
+  --spacing-15: 3.75rem;
+  --spacing-49: 12.25rem;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import * as React from 'react';
-import { LogIn, LogOut, User, Menu } from 'lucide-react';
+import { LogOut, Plus, User } from 'lucide-react';
+import { PawIcon } from '@/components/icons/PawIcon';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
-import type { Database } from '@/db/database.types';
 import { getOrCreateSupabaseClient } from '@/lib/supabase-client-factory';
 
 import { Button } from '@/components/ui/button';
@@ -79,28 +79,51 @@ export function Header({ supabaseUrl, supabaseKey, initialUser }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between px-4">
-        <div className="flex items-center gap-6">
-          <a href="/" className="flex items-center space-x-2">
-            <span className="text-xl font-bold">GdziePies</span>
-          </a>
-          <nav className="hidden md:flex items-center gap-6">
-            <a href="/ogloszenia" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+    <header className="sticky top-0 z-50 w-full border-b border-[#e5e8df] bg-[#fffefb]/95 backdrop-blur supports-[backdrop-filter]:bg-[#fffefb]/80">
+      <div className="mx-auto flex min-h-[5.75rem] max-w-[1280px] flex-nowrap items-center justify-between gap-3 px-4 sm:gap-5 sm:px-6 lg:px-12">
+        <a
+          href="/"
+          className="flex min-h-11 min-w-0 shrink items-center gap-2 text-xl font-extrabold tracking-[-0.5px] text-[#243c2e] focus-visible:ring-2 focus-visible:ring-[#67844f] sm:gap-2.5 sm:text-2xl"
+          aria-label="GdziePies — strona główna"
+        >
+          <span className="flex h-9 w-9 shrink-0 rotate-[-9deg] items-center justify-center rounded-[14px] bg-[#e9efdf] text-[#365b3a] sm:h-10 sm:w-10">
+            <PawIcon className="h-5 w-5 sm:h-6 sm:w-6" />
+          </span>
+          <span className="whitespace-nowrap">
+            <span>gdzie</span>
+            <span className="text-[#64804c]">pies</span>
+            <span className="text-[#ed8557]">.</span>
+          </span>
+        </a>
+
+        <div className="flex shrink-0 flex-nowrap items-center gap-3 sm:gap-4 md:gap-5">
+          <nav aria-label="Menu główne">
+            <a
+              href="/ogloszenia"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-[#243c2e] transition-colors hover:text-[#b6542d]"
+            >
               Ogłoszenia
             </a>
           </nav>
-        </div>
-
-        <div className="flex items-center gap-4">
           {user ? (
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 md:gap-4">
               <a href="/dodaj-ogloszenie">
-                <Button size="sm">Dodaj ogłoszenie</Button>
+                <Button
+                  size="sm"
+                  className="inline-flex min-h-11 gap-2 rounded-xl border-0 bg-[#294e3a] px-5 text-sm font-semibold text-white hover:bg-[#294e3a]/90"
+                >
+                  <Plus className="h-4 w-4" aria-hidden />
+                  <span className="hidden sm:inline">Dodaj ogłoszenie</span>
+                  <span className="sm:hidden">Dodaj</span>
+                </Button>
               </a>
-              <a href="/moje-konto">
-                <Button variant="outline" size="sm">
-                  <User className="h-4 w-4 mr-2" />
+              <a href="/moje-konto" className="hidden sm:block">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="min-h-11 rounded-xl border-[#d7ddd0] bg-transparent text-[#243c2e]"
+                >
+                  <User className="mr-2 h-4 w-4" />
                   Moje konto
                 </Button>
               </a>
@@ -138,12 +161,29 @@ export function Header({ supabaseUrl, supabaseKey, initialUser }: HeaderProps) {
             </div>
           ) : (
             <Drawer open={isLoginDrawerOpen} onOpenChange={setIsLoginDrawerOpen}>
-              <DrawerTrigger asChild>
-                <Button variant="outline" size="sm">
-                  <LogIn className="h-4 w-4 mr-2" />
-                  Zaloguj się
-                </Button>
-              </DrawerTrigger>
+              <div className="flex items-center gap-4">
+                <DrawerTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="min-h-11 text-sm font-semibold text-[#243c2e] hover:bg-transparent hover:text-[#b6542d]"
+                  >
+                    Zaloguj się
+                  </Button>
+                </DrawerTrigger>
+                <a
+                  href={`/logowanie?redirectTo=${encodeURIComponent('/dodaj-ogloszenie')}`}
+                >
+                  <Button
+                    size="sm"
+                    className="inline-flex min-h-11 gap-2 rounded-xl border-0 bg-[#294e3a] px-5 text-sm font-semibold text-white hover:bg-[#294e3a]/90"
+                  >
+                    <Plus className="h-4 w-4" aria-hidden />
+                    <span className="hidden sm:inline">Dodaj ogłoszenie</span>
+                    <span className="sm:hidden">Dodaj</span>
+                  </Button>
+                </a>
+              </div>
               <DrawerContent>
                 <DrawerHeader>
                   <DrawerTitle>Logowanie</DrawerTitle>

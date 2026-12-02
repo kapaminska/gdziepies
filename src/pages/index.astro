@@ -1,10 +1,16 @@
 ---
-import HeroSection from "../components/HeroSection.astro";
-import LatestAdsCarousel from "../components/LatestAdsCarousel.tsx";
-import Layout from "../layouts/Layout.astro";
+import HeroSection from '../components/HeroSection.astro';
+import HomeAnnouncementsSection from '../components/home/HomeAnnouncementsSection.tsx';
+import HomeFooter from '../components/home/HomeFooter.astro';
+import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout>
-  <HeroSection />
-  <LatestAdsCarousel client:load />
+<Layout title="GdziePies — pomagamy odnaleźć zwierzęta" homePage>
+  <div class="min-h-screen overflow-x-hidden font-sans">
+    <main>
+      <HeroSection />
+      <HomeAnnouncementsSection client:load />
+    </main>
+    <HomeFooter />
+  </div>
 </Layout>

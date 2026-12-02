@@ -2,13 +2,15 @@
 
 Responsywna aplikacja webowa do zgłaszania i poszukiwania zaginionych oraz znalezionych psów i kotów. GdziePies zbiera ogłoszenia w jednym miejscu — z filtrami, komentarzami i możliwością oznaczenia zwierzęcia jako odnalezione — zamiast rozpraszać je po grupach w mediach społecznościowych.
 
+![Strona główna GdziePies](docs/screenshots/home.png)
+
 Szczegółowy opis produktu i wymagań MVP: [`.ai/PRD.md`](.ai/PRD.md).
 
 ## Funkcjonalności (MVP)
 
 - Rejestracja i logowanie (e-mail / hasło)
 - Dodawanie, edycja i usuwanie ogłoszeń (zaginiony / znaleziony)
-- Lista ogłoszeń, karuzela na stronie głównej, strona szczegółów
+- Lista ogłoszeń, siatka najnowszych na stronie głównej, strona szczegółów
 - Wyszukiwanie i filtrowanie (gatunek, lokalizacja, wielkość, kolor, wiek, data)
 - Komentarze z opcją „Widziałem/am to zwierzę”
 - Udostępnianie linku do ogłoszenia, zgłaszanie nadużyć
@@ -99,6 +101,7 @@ Pełna lista: `package.json`.
 │   ├── lib/           # Serwisy i helpery
 │   └── assets/        # Zasoby wewnętrzne
 ├── public/            # Pliki publiczne
+├── docs/screenshots/  # Zrzuty ekranu (README, portfolio)
 ├── scripts/           # Skrypty pomocnicze (seed, użytkownicy, API)
 └── .ai/               # Dokumentacja produktu i specyfikacje
 ```

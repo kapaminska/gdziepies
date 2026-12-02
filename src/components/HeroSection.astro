@@ -1,34 +1,164 @@
 ---
-import { HeroButtons } from "@/components/HeroButtons";
-import { getSupabaseConfig } from "@/lib/supabase-config";
+import { HeroButtons } from '@/components/HeroButtons';
+import { getSupabaseConfig } from '@/lib/supabase-config';
 
-// Get user session for initial state
 const {
   data: { user },
 } = await Astro.locals.supabase.auth.getUser();
 
 const { url: supabaseUrl, key: supabaseKey } = getSupabaseConfig();
+
+const heroImagePath = '/images/hero-dog.png';
+const heroImageFallback =
+  'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1264&auto=format&fit=crop&q=85';
 ---
 
-<header class="w-full py-12 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-muted/20">
-  <div class="max-w-4xl mx-auto text-center space-y-6">
-    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground leading-tight">
-      Pomagamy odnaleźć zaginione zwierzęta
-    </h1>
-    <p class="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-      Jeśli zgubiłeś swojego pupila lub znalazłeś zwierzę, które potrzebuje pomocy, 
-      jesteśmy tutaj, aby pomóc w połączeniu właścicieli z ich ukochanymi zwierzętami.
-    </p>
-    <script define:vars={{ supabaseUrl, supabaseKey }}>
-      // Inject Supabase config into window for client-side access
-      window.__SUPABASE_URL__ = supabaseUrl;
-      window.__SUPABASE_KEY__ = supabaseKey;
-    </script>
-    <HeroButtons
-      supabaseUrl={supabaseUrl}
-      supabaseKey={supabaseKey}
-      initialUser={user}
-      client:load
-    />
+<section
+  class="mx-auto grid max-w-[1280px] items-center gap-12 px-6 pb-13 pt-12 md:grid-cols-2 lg:gap-16 lg:px-12 lg:pb-16 lg:pt-16"
+>
+  <div class="min-w-0">
+  <div
+    class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dde5d4] bg-[#f0f3e9] px-3.5 py-2 text-xs font-semibold text-[#44603b]"
+  >
+    <span class="h-1.5 w-1.5 rounded-full bg-[#58794a]"></span>
+    Małe ogłoszenie. Wielka szansa na powrót.
   </div>
-</header>
+  <h1
+    class="max-w-xl text-[44px] font-semibold leading-[1.13] tracking-[-2px] text-[#243c2e] lg:text-[59px] lg:tracking-[-2.7px]"
+  >
+    Każda łapka<br />
+    zasługuje na<br />
+    <span class="relative inline-block text-[#698353]">
+      powrót do domu.
+      <svg
+        class="absolute -bottom-3 left-0 h-4 w-full text-[#d5ddb7]"
+        viewBox="0 0 430 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M3 11Q210-5 425 7"
+          stroke="currentColor"
+          stroke-width="6"
+          stroke-linecap="round"></path>
+      </svg>
+    </span>
+  </h1>
+  <p class="mt-8 max-w-[430px] text-base leading-7 text-[#667063]">
+    Zaginął Twój przyjaciel? A może znalazłeś zwierzaka?<br class="hidden lg:block" />
+    Łączymy ludzi, by znów mogli być razem.
+  </p>
+  <script define:vars={{ supabaseUrl, supabaseKey }}>
+    window.__SUPABASE_URL__ = supabaseUrl;
+    window.__SUPABASE_KEY__ = supabaseKey;
+  </script>
+  <HeroButtons
+    supabaseUrl={supabaseUrl}
+    supabaseKey={supabaseKey}
+    initialUser={user}
+    client:load
+  />
+  <div class="mt-8 flex items-center gap-3">
+    <div class="flex -space-x-2" aria-hidden="true">
+      <span
+        class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#fafbf7] bg-[#bbcaae] text-xs font-semibold text-[#293d2a]"
+        >AK</span
+      >
+      <span
+        class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#fafbf7] bg-[#e5c3a0] text-xs font-semibold text-[#293d2a]"
+        >MJ</span
+      >
+      <span
+        class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#fafbf7] bg-[#a3b6a6] text-xs font-semibold text-[#293d2a]"
+        >ZO</span
+      >
+    </div>
+    <p class="text-xs text-[#616f5e]">
+      <strong class="font-semibold text-[#304f38]">Razem możemy więcej.</strong> Pomagaj z nami.
+    </p>
+  </div>
+  </div>
+
+  <div class="relative min-w-0 pb-5 md:pl-1">
+    <div
+      class="absolute -right-4 -top-5 h-28 w-28 rounded-full border border-[#d6debf]"
+      aria-hidden="true"
+    >
+    </div>
+    <img
+      id="hero-dog-image"
+      alt="Szczęśliwy golden retriever w słonecznej zielonej łące"
+      class="relative h-[380px] w-full rounded-[30px] object-cover object-[57%_center] lg:h-[438px] lg:rounded-[36px]"
+      src={heroImagePath}
+      loading="eager"
+      width="1264"
+      height="848"
+    />
+    <script define:vars={{ heroImageFallback }}>
+      const heroImg = document.getElementById('hero-dog-image');
+      if (heroImg) {
+        heroImg.addEventListener('error', () => {
+          if (heroImg.getAttribute('src') !== heroImageFallback) {
+            heroImg.setAttribute('src', heroImageFallback);
+          }
+        });
+      }
+    </script>
+    <span
+      class="absolute right-5 top-5 flex items-center gap-2 rounded-full bg-[#fffef8]/95 px-3.5 py-2 text-xs font-semibold text-[#243c2e]"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="h-4 w-4 shrink-0 text-[#bd623f]"
+        aria-hidden="true"
+      >
+        <path
+          d="M20.8 5.6a5.4 5.4 0 0 0-8.8 1 5.4 5.4 0 0 0-8.8 6L12 21l8.8-8.4a5.4 5.4 0 0 0 0-7Z"
+        ></path>
+      </svg>
+      Bo są częścią rodziny
+    </span>
+    <div
+      class="absolute -bottom-1 left-3 flex items-center gap-3.5 rounded-2xl border border-[#e9ebdf] bg-[#fffefb] px-5 py-4 shadow-[0_8px_30px_#273e2510] md:-left-5"
+    >
+      <span
+        class="flex h-11 w-11 items-center justify-center rounded-full bg-[#ecf1df] text-[#557244]"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-6 w-6 shrink-0"
+          aria-hidden="true"
+        >
+          <path d="m5 12 4 4L19 6"></path>
+        </svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-[#243c2e]">Najlepszy adres? Znowu razem.</p>
+        <p class="mt-1 text-xs text-[#697260]">Pomóż napisać kolejną szczęśliwą historię.</p>
+      </div>
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        stroke="none"
+        class="ml-2 h-7 w-7 shrink-0 text-[#d1d9be]"
+        aria-hidden="true"
+      >
+        <ellipse cx="7" cy="7" rx="2" ry="3" transform="rotate(-25 7 7)"></ellipse>
+        <ellipse cx="17" cy="7" rx="2" ry="3" transform="rotate(25 17 7)"></ellipse>
+        <ellipse cx="3.5" cy="12" rx="1.5" ry="2.4" transform="rotate(-25 3.5 12)"></ellipse>
+        <ellipse cx="20.5" cy="12" rx="1.5" ry="2.4" transform="rotate(25 20.5 12)"></ellipse>
+        <path d="M6 19c0-3 4-7 6-7s6 4 6 7c0 4-4 1-6 1s-6 3-6-1Z"></path>
+      </svg>
+    </div>
+  </div>
+</section>

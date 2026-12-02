@@ -6,9 +6,11 @@ import { getSupabaseConfig } from "@/lib/supabase-config";
 
 interface Props {
   title?: string;
+  /** Cream home background and typography per Figma home mock */
+  homePage?: boolean;
 }
 
-const { title = "GdziePies" } = Astro.props;
+const { title = "GdziePies", homePage = false } = Astro.props;
 
 // Get user session for header
 // Handle errors gracefully - if getUser fails, user will be null
@@ -122,7 +124,11 @@ const { url: supabaseUrl, key: supabaseKey } = getSupabaseConfig();
       })();
     </script>
   </head>
-  <body>
+  <body
+    class:list={[
+      homePage && 'bg-[#fafbf7] text-[#243c2e] antialiased',
+    ]}
+  >
     <script is:inline>
       // Aggressively clear service workers and cache on every page load
       // This prevents old service workers from trying to fetch non-existent files
